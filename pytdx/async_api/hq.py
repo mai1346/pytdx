@@ -44,10 +44,9 @@ from pytdx.parser.get_recent_intraday import GetRecentIntradayCmd
 exec_command = make_exec_command([
     '0c 02 18 93 00 01 03 00 03 00 0d 00 01',
     '0c 02 18 94 00 01 03 00 03 00 0d 00 02',
-    '0c 03 18 99 00 01 20 00 20 00 db 0f d5'
-    'd0 c9 cc d6 a4 a8 af 00 00 00 8f c2 25'
-    '40 13 00 00 d5 00 c9 cc bd f0 d7 ea 00'
-    '00 00 02',
+    # 注意: 不能再发送第 3 条 0x0fdb 旧厂商认证命令 (原 SetupCmd3)。
+    # 2026 新协议服务器收到后会把会话降级, 之后 0x053e(实时行情)/0x052d(K线)
+    # 等行情类命令一律返回空数据, 静态命令(列表/财务)仍正常。
 ])
 
 

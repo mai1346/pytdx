@@ -37,15 +37,16 @@ def test_security_bars_total_length():
     assert len(cmd.send_pkg) == 54
 
 
-def test_security_bars_pkgdatalen_is_42():
-    """pkgdatalen 标记应为 42 (0x2a), 修复旧版标记 28 但实际 26 的不一致"""
+def test_security_bars_pkgdatalen_is_44():
+    """pkgdatalen 标记应为 44 (0x2c) = data 42 + 2, 对齐 eltdx RequestFrame::encode 规则;
+    写成 42 时服务器虽会返回本包数据, 但会话错位导致下一条请求超时"""
     cmd = GetSecurityBarsCmd(None)
     cmd.setParams(4, 0, '000001', 0, 10)
     magic1, magic2, len1, len2, typ = _header(cmd)
     assert magic1 == 0x10c
     assert magic2 == 0x01016408
-    assert len1 == 0x2a  # 42
-    assert len2 == 0x2a  # 42
+    assert len1 == 0x2c  # 44
+    assert len2 == 0x2c  # 44
     assert typ == 0x052d
 
 
@@ -115,12 +116,12 @@ def test_index_bars_total_length():
     assert len(cmd.send_pkg) == 54
 
 
-def test_index_bars_pkgdatalen_is_42():
+def test_index_bars_pkgdatalen_is_44():
     cmd = GetIndexBarsCmd(None)
     cmd.setParams(9, 1, '000001', 0, 10)
     _, _, len1, len2, typ = _header(cmd)
-    assert len1 == 0x2a
-    assert len2 == 0x2a
+    assert len1 == 0x2c
+    assert len2 == 0x2c
     assert typ == 0x052d
 
 

@@ -35,8 +35,8 @@ class GetSecurityBarsCmd(BaseParser):
         values = (
             0x10c,         # H magic1
             0x01016408,    # I magic2
-            0x2a,          # H pkgdatalen = 42
-            0x2a,          # H pkgdatalen = 42
+            0x2c,          # H pkgdatalen = 44 (data 42 + 2, eltdx RequestFrame 规则)
+            0x2c,          # H pkgdatalen = 44
             0x052d,        # H type
             market,        # H market
             code,          # 6s code

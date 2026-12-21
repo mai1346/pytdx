@@ -45,7 +45,7 @@ from pytdx.parser.get_security_list_ex import GetSecurityListExCmd
 from pytdx.parser.get_intraday_aux import GetIntradayAuxCmd
 from pytdx.parser.get_sparkline import GetSparklineCmd
 from pytdx.parser.get_recent_intraday import GetRecentIntradayCmd
-from pytdx.parser.setup_commands import SetupCmd1, SetupCmd2, SetupCmd3
+from pytdx.parser.setup_commands import SetupCmd1, SetupCmd2
 from pytdx.util import get_real_trade_date, trade_date_sse
 try:
     # Python 3
@@ -64,7 +64,10 @@ class TdxHq_API(BaseSocketClient):
     def setup(self):
         SetupCmd1(self.client).call_api()
         SetupCmd2(self.client).call_api()
-        SetupCmd3(self.client).call_api()
+        # 注意: 不能再发送 SetupCmd3 (0x0fdb 旧厂商认证)。
+        # 2026 新协议服务器收到该命令后会把会话降级,
+        # 之后 0x053e(实时行情) / 0x052d(K线) 等行情类命令一律返回空数据,
+        # 而 0x0450(证券列表) / 0x0010(财务) 等静态命令仍正常, 极难排查。
 
     # API List
 
